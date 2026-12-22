@@ -1,18 +1,43 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crumb &amp; Co.</title><link rel="stylesheet" href="/static/style.css">
-<header>Crumb &amp; Co. <small>Singapore · Collection demo</small></header>
-<main>
-<h1>Fresh from the oven</h1>
-<form method="post"><input name="question" aria-label="Ask about stock" placeholder="Any cookies left?" required><button>Ask about stock</button></form>
-{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
-<section>
-{% for p in products %}
-<article><small>{{ '%02d'|format(loop.index) }} / TODAY’S BAKES</small>
-<h2>{{ p.name }}</h2><p>S${{ '%.2f'|format(p.cents/100) }} each · {{ p.stock }} left</p>
-<form method="post"><input type="hidden" name="token" value="{{ token }}-{{ p.id }}"><input type="hidden" name="product" value="{{ p.name }}">
-{% if p.stock %}<input type="number" name="qty" aria-label="{{ p.name }} quantity" min="1" max="{{ [6,p.stock]|min }}" required value="1"><button>Demo order</button>{% else %}Sold out{% endif %}
-</form></article>{% endfor %}
+{% extends 'base.html' %}
+{% from 'ui.html' import money, stock, art %}
+{% block content %}
+<section class="intro">
+  <div>
+    <p class="kicker">Singapore &nbsp; / &nbsp; Pickup demo</p>
+    <h1>Fresh from <em>the oven</em></h1>
+  </div>
+  <form class="card ask" method="post">
+    <label for="question">What’s still available?</label>
+    <div class="row">
+      <input id="question" name="question" placeholder="Any rolls left?" required maxlength="120">
+      <button>Check stock</button>
+    </div>
+  </form>
 </section>
-<footer>Owner preview · {{ stats.orders }} orders · S${{ '%.2f'|format(stats.sales/100) }} in simulated sales</footer>
-</main></html>
+{% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+<div class="section-title row"><h2>Today’s bakes</h2><span>Demo orders · No charge</span></div>
+<section class="grid" aria-label="Today's products">
+{% for p in products %}
+  <article class="card product">
+    {{ art(p) }}
+    <div class="info">
+      {{ stock(p) }}
+      <h3>{{ p.name }}</h3>
+      <strong>{{ money(p.cents) }}</strong>
+      {% if p.stock %}
+      <form method="post" class="order">
+        <input type="hidden" name="token" value="{{ token }}-{{ p.id }}">
+        <input type="hidden" name="product" value="{{ p.name }}">
+        <input type="number" name="qty" aria-label="{{ p.name }} quantity" min="1" max="{{ [limit,p.stock]|min }}" required value="1">
+        <button aria-label="Order {{ p.name }} in demo">Demo order</button>
+      </form>
+      {% else %}<p class="muted">No more available today.</p>{% endif %}
+    </div>
+  </article>
+{% endfor %}
+</section>
+<footer class="row">
+  <a href="/owner-preview">Owner preview →</a>
+  <span>{{ stats.orders }} orders · {{ money(stats.sales) }} simulated sales</span>
+</footer>
+{% endblock %}
