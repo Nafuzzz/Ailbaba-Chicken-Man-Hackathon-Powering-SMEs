@@ -48,14 +48,16 @@ Why rename it? The app looks for the exact name `demo.db`. Once you rename the f
 
 ## First tasks
 
-| Owner | File | First milestone |
-|---|---|---|
-| Nafiz | chat.py, app.py, shared layout | Connect Qwen to interpret a request, show a draft and require confirmation. Keep keys on the server. |
-| Jun Kang | orders.py | Add a checkout review and simulated PayNow. Deduct stock once on confirmation. |
-| Carlson | inventory.py | Add restocking and daily baking capacity. Show low stock at three or fewer. |
-| Wilson | analytics.py | Show units sold per product and a restock suggestion based on sales. |
+Read [the team guide](ARCHITECTURE.md) for the page map, shared Python functions, sample checkout draft and each person's first test.
 
-Keep prices in integer cents. Agree on database changes together. Create separate templates for each feature and ask Nafiz to include them in home.html. Give Qoder one task at a time and review its changes.
+| Owner | Route file | Feature logic |
+|---|---|---|
+| Nafiz | shop_pages.py | chat.py and shared app |
+| Jun Kang | checkout_pages.py | orders.py |
+| Carlson | products_pages.py | catalog.py |
+| Wilson | reports_pages.py | analytics.py and promotions.py |
+
+Each route file is already registered. Build your own templates in the folder named in the guide. Coordinate schema changes in inventory.py with Nafiz.
 
 ## Collaborate
 
@@ -67,11 +69,11 @@ git pull --ff-only
 git switch -c feature/inventory
 ```
 
-After editing, run the tests again. Replace inventory.py with the files you changed.
+After editing, run the tests again. Replace catalog.py with the files you changed.
 
 ```
 git status
-git add inventory.py
+git add catalog.py
 git commit -m "Add stock warnings"
 git push -u origin feature/inventory
 ```
