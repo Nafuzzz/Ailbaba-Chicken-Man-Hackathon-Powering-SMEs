@@ -10,7 +10,7 @@
 {% for p in products %}
 <article><small>{{ '%02d'|format(loop.index) }} / TODAY’S BAKES</small>
 <h2>{{ p.name }}</h2><p>S${{ '%.2f'|format(p.cents/100) }} each · {{ p.stock }} left</p>
-<form method="post"><input type="hidden" name="product" value="{{ p.name }}">
+<form method="post"><input type="hidden" name="token" value="{{ token }}-{{ p.id }}"><input type="hidden" name="product" value="{{ p.name }}">
 {% if p.stock %}<input type="number" name="qty" aria-label="{{ p.name }} quantity" min="1" max="{{ [6,p.stock]|min }}" required value="1"><button>Demo order</button>{% else %}Sold out{% endif %}
 </form></article>{% endfor %}
 </section>

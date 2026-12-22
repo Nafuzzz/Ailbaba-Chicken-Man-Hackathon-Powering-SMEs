@@ -2,7 +2,7 @@
 
 ## Crumb & Co.
 
-Local hackathon starter. Use sample data only. The stock helper matches keywords. Orders simulate collection with no payment. Everyone sees the owner preview. Add authentication, access controls and CSRF protection before hosting.
+Local hackathon starter. Use sample data only. The stock helper matches keywords. The demo button simulates a paid pickup without moving money. Everyone sees the owner preview. Add authentication, access controls and CSRF protection before hosting.
 
 ## Run on Windows
 
@@ -23,7 +23,9 @@ Open http://127.0.0.1:5000 and order two cinnamon rolls. On a fresh database you
 
 **You don’t need to create a database yourself.** The first time you open the homepage, the app uses SQLite to create a file called `demo.db` beside `app.py`. SQLite is the tool Python uses to save and read data in that file.
 
-Think of the database like a workbook with two sheets. One table lists products, prices and stock. The other records orders. The website uses those orders to calculate sales.
+Think of the database like a workbook. Each table is a sheet. For example, products lists stock, orders stores receipts and order_items lists the products on each receipt. Read [the team database guide](DATABASE.md) for examples, responsibilities and the diagram.
+
+**New day in Singapore?** Ready stock resets to zero the first time the app opens that day. Existing orders stay. To refill sample stock while keeping sales, stop the app, run `.\.venv\Scripts\python.exe restock.py` and restart. When upgrading an old starter, back up demo.db with the app stopped first. The app converts the original tables on first use.
 
 | What you do on your laptop | Cinnamon rolls left | Sales |
 |---|---:|---:|

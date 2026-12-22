@@ -22,10 +22,10 @@ def home():
             if 'question' in request.form:
                 flash(reply(db, request.form['question']))
             else:
-                flash(buy(db, request.form.get('product'), request.form.get('qty', type=int)))
+                flash(buy(db, request.form.get('product'), request.form.get('qty', type=int), request.form.get('token') or token_hex()))
             return redirect('/')
         return render_template('home.html', products=db.execute('SELECT * FROM products').fetchall(),
-                               stats=summary(db), messages=get_flashed_messages())
+                               token=token_hex(), stats=summary(db), messages=get_flashed_messages())
 
 if __name__ == '__main__':
     app.run()
