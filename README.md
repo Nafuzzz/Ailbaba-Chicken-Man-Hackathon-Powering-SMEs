@@ -46,6 +46,14 @@ Each laptop has its own `demo.db`. If Carlson buys two rolls on his laptop, your
 
 Why rename it? The app looks for the exact name `demo.db`. Once you rename the file, the app can’t find it and creates a fresh one when you open the homepage. Your old orders and stock remain in the backup.
 
+## Working with an AI assistant
+
+Open the whole project folder. [AGENTS.md](AGENTS.md) explains who owns each file and how the features connect. Some assistants need you to point them to it. Start a new chat with this prompt, replacing the two bracketed parts.
+
+> Read AGENTS.md in the project folder. I’m [name] and I want to [one task]. Explain how it works with a bakery example, check which files I own and help me make and test one small change. If you cannot read the file, tell me.
+
+For example, Carlson could ask to show a low-stock warning when only three brownie boxes remain.
+
 ## First tasks
 
 Start with [the shared design guide](DESIGN.md). It shows the customer and owner previews and how to reuse the layout, buttons, prices and stock labels.
