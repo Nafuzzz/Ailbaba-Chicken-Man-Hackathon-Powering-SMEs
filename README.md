@@ -17,7 +17,11 @@ py -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open http://127.0.0.1:5000 and order two cinnamon rolls. On a fresh database you should see one left and S$11 in sales. Ask “Any rolls left?” to check. Stop with Ctrl+C. Run just the last command to restart. Each laptop has its own demo.db. Rename it while stopped to start fresh.
+Open http://127.0.0.1:5000 and order two cinnamon rolls. On a fresh database you should see one left and S$11 in sales. Ask “Any rolls left?” to check. Stop with Ctrl+C. Run just the last command to restart.
+
+### Optional reset
+
+Each laptop has its own database. To reset your local orders, sales and stock, stop the app with Ctrl+C. In the same PowerShell window, run `Rename-Item demo.db demo-backup.db`. If that backup already exists, use another name such as `demo-backup-2.db`. Restart the app and open the homepage. The app creates a fresh `demo.db` and keeps your old data in the backup.
 
 ## First tasks
 
