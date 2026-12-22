@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crumb &amp; Co.</title><link rel="stylesheet" href="/static/style.css">
+<header>Crumb &amp; Co. <small>Singapore · Collection demo</small></header>
+<main>
+<h1>Fresh from the oven</h1>
+<form method="post"><input name="question" aria-label="Ask about stock" placeholder="Any cookies left?" required><button>Ask about stock</button></form>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<section>
+{% for p in products %}
+<article><small>{{ '%02d'|format(loop.index) }} / TODAY’S BAKES</small>
+<h2>{{ p.name }}</h2><p>S${{ '%.2f'|format(p.cents/100) }} each · {{ p.stock }} left</p>
+<form method="post"><input type="hidden" name="product" value="{{ p.name }}">
+{% if p.stock %}<input type="number" name="qty" aria-label="{{ p.name }} quantity" min="1" max="{{ [6,p.stock]|min }}" required value="1"><button>Demo order</button>{% else %}Sold out{% endif %}
+</form></article>{% endfor %}
+</section>
+<footer>Owner preview · {{ stats.orders }} orders · S${{ '%.2f'|format(stats.sales/100) }} in simulated sales</footer>
+</main></html>
