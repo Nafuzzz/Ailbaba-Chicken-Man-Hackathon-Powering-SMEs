@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import metric, money, stock, art %}
+{% block title %}Owner preview{% endblock %}
+{% block content %}
+<div class="dashboard" id="overview">
+  <p class="kicker">Owner preview &nbsp; / &nbsp; Read only</p>
+  <h1>Bakery overview</h1>
+  <p class="muted">Local demo data. Refresh to see new orders.</p>
+  <div class="metrics">
+    {{ metric('All-time sales', money(stats.sales)) }}
+    {{ metric('Paid orders', stats.orders) }}
+    {{ metric('Low or sold out', low_count) }}
+  </div>
+  <section id="orders">
+    <div class="section-title row"><h2>Recent orders</h2><span>Latest five</span></div>
+    <div class="card list">
+      {% for order in recent %}
+      <div class="row"><strong>Order #{{ order.id }}</strong><span>{{ order.status|replace('out','out for delivery')|capitalize }}</span><b>{{ money(order.total) }}</b></div>
+      {% else %}<p>No orders yet. <a href="/">Place a demo order</a> to see it here.</p>{% endfor %}
+    </div>
+  </section>
+  <section id="products">
+    <div class="section-title row"><h2>Products</h2><span>Ready today</span></div>
+    <div class="card list">
+      {% for p in products %}<div class="row">{{ art(p) }}<strong>{{ p.name }}</strong>{{ stock(p) }}</div>{% endfor %}
+    </div>
+  </section>
+  <section id="more">
+    <div class="section-title row"><h2>More</h2></div>
+    <details class="card"><summary>How this preview works</summary>
+      <p>Use the same running website for both views. The preview shows simulated totals and stock. Owner sign-in and editing tools are still in development.</p>
+    </details>
+  </section>
+</div>
+{% endblock %}
+{% block bottom %}
+<nav class="dock" aria-label="Owner preview sections">
+  <a href="#overview">Home</a><a href="#orders">Orders</a><a href="#products">Products</a><a href="#more">More</a>
+</nav>
+{% endblock %}

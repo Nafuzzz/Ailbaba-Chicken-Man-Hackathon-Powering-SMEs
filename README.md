@@ -48,6 +48,8 @@ Why rename it? The app looks for the exact name `demo.db`. Once you rename the f
 
 ## First tasks
 
+Start with [the shared design guide](DESIGN.md). It shows the customer and owner previews and how to reuse the layout, buttons, prices and stock labels.
+
 Read [the team guide](ARCHITECTURE.md) for the page map, shared Python functions, sample checkout draft and each person's first test.
 
 | Owner | Route file | Feature logic |

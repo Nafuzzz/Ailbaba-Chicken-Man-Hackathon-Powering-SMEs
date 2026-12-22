@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Today's bakes{% endblock %} · Crumb &amp; Co.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body{% if owner %} class="owner"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap row">
+    <a class="brand" href="/">
+      <svg aria-hidden="true" width="44" height="40" viewBox="0 0 52 44" fill="currentColor" stroke="var(--cream)" stroke-width="2" stroke-linejoin="round">
+        <path d="M4 21Q-2 32 12 40Q16 41 12 34L13 24ZM48 21Q54 32 40 40Q36 41 40 34L39 24Z"/>
+        <path d="M18 8Q5 10 3 24L14 32L24 19ZM34 8Q47 10 49 24L38 32L28 19Z"/>
+        <path d="M14 8Q26-2 38 8L32 25Q26 23 20 25Z"/>
+      </svg>Crumb &amp; Co.
+    </a>
+    <nav class="switch" aria-label="Demo view">
+      <a href="/" {% if not owner %}aria-current="page"{% endif %}>Customer</a>
+      <a href="/owner-preview" {% if owner %}aria-current="page"{% endif %}>Owner preview</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">{% block content %}{% endblock %}</main>
+{% block bottom %}{% endblock %}
+</body>
+</html>

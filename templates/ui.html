@@ -1,0 +1,21 @@
+{% macro money(cents) -%}S${{ '%.2f'|format(cents / 100) }}{%- endmacro %}
+
+{% macro badge(label, tone='good') -%}
+<span class="badge {{ tone }}">{{ label }}</span>
+{%- endmacro %}
+
+{% macro stock(p) -%}
+{% if p.stock == 0 %}{{ badge('Sold out', 'empty') }}
+{% elif p.stock <= p.low_at %}{{ badge('Only ' ~ p.stock ~ ' left', 'low') }}
+{% else %}{{ badge(p.stock ~ ' left') }}{% endif %}
+{%- endmacro %}
+
+{% macro art(p) -%}
+{% if p.photo %}<img class="art" src="{{ url_for('static', filename=p.photo) }}" alt="">
+{% elif p.id in range(1,7) %}<span aria-hidden="true" class="art bake-{{ p.id }}"></span>
+{% else %}<span aria-hidden="true" class="art fallback">C&amp;C</span>{% endif %}
+{%- endmacro %}
+
+{% macro metric(label, value) -%}
+<div class="card metric"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+{%- endmacro %}

@@ -20,4 +20,16 @@ def home():
                       request.form.get('token') or token_hex()))
         return redirect('/')
     return render_template('home.html', products=db.execute('SELECT * FROM products').fetchall(),
+                           limit=db.execute('SELECT item_limit FROM settings').fetchone()[0],
                            token=token_hex(), stats=summary(db), messages=get_flashed_messages())
+
+
+@pages.get('/owner-preview')
+def owner_preview():
+    """Local design example. Never return guest details or tracking keys."""
+    db = get_db()
+    products = db.execute('SELECT * FROM products').fetchall()
+    recent = db.execute('SELECT id, status, total FROM orders ORDER BY id DESC LIMIT 5').fetchall()
+    return render_template('owner_preview.html', owner=True, products=products,
+                           low_count=sum(p['stock'] <= p['low_at'] for p in products),
+                           stats=summary(db), recent=recent)
