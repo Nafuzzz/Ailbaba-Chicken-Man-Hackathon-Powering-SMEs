@@ -19,9 +19,30 @@ py -m venv .venv
 
 Open http://127.0.0.1:5000 and order two cinnamon rolls. On a fresh database you should see one left and S$11 in sales. Ask “Any rolls left?” to check. Stop with Ctrl+C. Run just the last command to restart.
 
+### How the website remembers orders and stock
+
+**You don’t need to create a database yourself.** The first time you open the homepage, the app uses SQLite to create a file called `demo.db` beside `app.py`. SQLite is the tool Python uses to save and read data in that file.
+
+Think of the database like a workbook with two sheets. One table lists products, prices and stock. The other records orders. The website uses those orders to calculate sales.
+
+| What you do on your laptop | Cinnamon rolls left | Sales |
+|---|---:|---:|
+| Open the homepage for the first time | 3 | S$0 |
+| Buy two rolls at S$5.50 each | 1 | S$11 |
+| Stop the app, restart it and open the homepage | 1 | S$11 |
+| Reset the database and open the homepage | 3 | S$0 |
+
+Each laptop has its own `demo.db`. If Carlson buys two rolls on his laptop, yours still shows three if you started fresh. GitHub shares the code. Your test orders stay on your laptop.
+
 ### Optional reset
 
-Each laptop has its own database. To reset your local orders, sales and stock, stop the app with Ctrl+C. In the same PowerShell window, run `Rename-Item demo.db demo-backup.db`. If that backup already exists, use another name such as `demo-backup-2.db`. Restart the app and open the homepage. The app creates a fresh `demo.db` and keeps your old data in the backup.
+**Skip this unless you want to start over with the original stock and no orders.** For example, you might want all three rolls back before repeating the demo.
+
+1. Stop the app with Ctrl+C.
+2. In the same PowerShell window, run `Rename-Item demo.db demo-backup.db`. If that backup name already exists, use `demo-backup-2.db` or another unused name.
+3. Run `.\.venv\Scripts\python.exe app.py` and open http://127.0.0.1:5000 again.
+
+Why rename it? The app looks for the exact name `demo.db`. Once you rename the file, the app can’t find it and creates a fresh one when you open the homepage. Your old orders and stock remain in the backup.
 
 ## First tasks
 
