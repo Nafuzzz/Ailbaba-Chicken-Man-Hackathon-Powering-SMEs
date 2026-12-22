@@ -4,6 +4,8 @@
 
 Local hackathon starter. Use sample data only. The stock helper matches keywords. The demo button simulates a paid pickup without moving money. Everyone sees the owner preview. Add authentication, access controls and CSRF protection before hosting.
 
+**First time here?** Pick your [first feature and AI prompt](START_HERE.md) · [Nafiz](START_HERE.md#nafiz) · [Jun Kang](START_HERE.md#jun-kang) · [Carlson](START_HERE.md#carlson) · [Wilson](START_HERE.md#wilson)
+
 ## Run on Windows
 
 Install Git for Windows, Python 3.12 with the py launcher and VS Code. Restart VS Code and run these lines in PowerShell. Skip the first two lines if already inside a clone.
